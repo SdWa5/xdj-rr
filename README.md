@@ -9,7 +9,7 @@ The first and only device so far is the association's Pioneer XDJ-RR.
 
 ## Status
 
-Version 0.1.0 runs locally under ddev and has no production deployment. The checklist and the map were ported from
+The app runs locally under ddev and has no production deployment. The checklist and the map were ported from
 a one-page prototype. Device files live in [`devices/`](devices), so a further device needs a YAML file and no code.
 
 ## The unit
@@ -45,7 +45,8 @@ browser that cannot reach the ddev router.
    MEMORY and DECK 1 TEMPO RANGE while switching on.
 2. Open the device on the start page and work through the modes. Tap a control on the map or in the list, then
    mark it **OK** or **Fault**. A fault takes symptoms and a note.
-3. Every mark is saved on the spot. Pressing the active status again resets the control to untested.
+3. Every mark is saved on the spot, and a note once typing pauses or the page is left. Pressing the active status
+   again resets the control to untested. A note stays with its control until it is cleared.
 
 ### Report
 
@@ -60,6 +61,8 @@ the same rows for scripts and agents. An unknown device or format ends with exit
 ### JSON API
 
 The checklist page loads and saves its results here. Errors come back as JSON with `title`, `status` and `detail`.
+Only a path or method that matches neither route answers in HTML, unless the request sends
+`Accept: application/json`.
 
 | Method and path | Effect |
 |---|---|
@@ -72,9 +75,10 @@ A result looks like this.
 {"status": "fault", "symptoms": ["Triggers twice"], "note": "every third press", "updatedAt": "2026-11-15T10:00:00+00:00"}
 ```
 
-`status` is `untested`, `ok` or `fault`. Symptoms are allowed on a fault only, and each must be one the control's
-kind offers in the device file, otherwise the API answers 422. An unknown device or control answers 404. The note
-holds at most 500 characters.
+A `PUT` replaces the whole result. `status` is required and is `untested`, `ok` or `fault`. `symptoms` and `note`
+are optional, and leaving one out clears it. Symptoms are allowed on a fault only, and each must be one the
+control's kind offers in the device file. The note holds at most 500 characters. A body that breaks one of these
+rules answers 422, and an unknown device or control answers 404.
 
 ### Adding a device
 
@@ -98,7 +102,8 @@ the working tree and the full history.
 
 ## Authors
 
-Musikverein Schmeiß die Wand an 5 (SdWa5).
+Musikverein Schmeiß die Wand an 5 (SdWa5). Org-level documentation lives in the association's
+[`docs`](https://github.com/SdWa5/docs) repository.
 
 ## License
 

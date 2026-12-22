@@ -9,11 +9,11 @@ final class DeviceControllerTest extends WebTestCase
     public function testIndexListsTheXdjRr(): void
     {
         $client = self::createClient();
-        $crawler = $client->request('GET', '/');
+        $client->request('GET', '/');
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('.device-list', 'Pioneer XDJ-RR');
-        self::assertSame('/devices/xdj-rr', $crawler->filter('.device-list a')->attr('href'));
+        self::assertSelectorExists('.device-list a[href="/devices/xdj-rr"]');
     }
 
     public function testDevicePageEmbedsDeviceDataAndApiUrl(): void
@@ -23,6 +23,7 @@ final class DeviceControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'XDJ-RR Test Run');
+        self::assertSelectorExists('.steps .key', 'The steps are trusted HTML and must not be escaped.');
         self::assertSame('/api/devices/xdj-rr/checks', $crawler->filter('main[data-checklist]')->attr('data-api-url'));
         self::assertStringContainsString('--map-areas: "d1 sc d2" "d1 mx d2"', (string) $crawler->filter('#mapScroller')->attr('style'));
 

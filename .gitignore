@@ -25,3 +25,7 @@
 ###< phpunit/phpunit ###
 
 /.ddev/traefik/
+
+# Editor folders can hold names, paths and connection data
+/.idea/
+/.vscode/

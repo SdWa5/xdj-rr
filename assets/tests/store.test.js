@@ -47,6 +47,7 @@ test('save sends a PUT with only the entry fields, to an encoded url', async () 
     assert.equal(seen.url, `${API}/a%20b`);
     assert.equal(seen.options.method, 'PUT');
     assert.deepEqual(JSON.parse(seen.options.body), { status: 'ok', symptoms: [], note: '' });
+    assert.equal(seen.options.keepalive, true, 'a write must outlive the page');
 });
 
 test('a 204 resolves with null', async () => {

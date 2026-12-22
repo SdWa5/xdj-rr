@@ -2,7 +2,7 @@
  * Client of the results API (src/Controller/CheckApiController.php).
  *
  * Writes for the same control run one after another, so the last mark always wins on the server, while writes
- * for different controls run in parallel.
+ * for different controls run in parallel. A write that has been sent outlives the page (keepalive).
  */
 
 export class StoreError extends Error {
@@ -32,6 +32,7 @@ export function createStore(apiUrl, fetchImpl = globalThis.fetch.bind(globalThis
             method: 'PUT',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({ status: entry.status, symptoms: entry.symptoms, note: entry.note }),
+            keepalive: true,
         });
         if (response.status === 204) {
             return null;

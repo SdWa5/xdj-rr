@@ -4,9 +4,10 @@ Every `devices/<slug>.yaml` describes one device. The file name is the slug in U
 it is 1 to 64 characters of `a-z`, `0-9` and `-`. [`devices/xdj-rr.yaml`](../devices/xdj-rr.yaml) is the complete
 example.
 
-A file is checked in two steps when it loads. `src/Device/DeviceConfiguration.php` checks structure and types, and
-`src/Device/DeviceValidator.php` checks the references between sections. A broken file stops the page with a list
-of every problem it found, and `ddev composer test` fails on it.
+A file is checked in two steps when it loads. `src/Device/DeviceConfiguration.php` checks structure and types and
+stops at the first error. `src/Device/DeviceValidator.php` then checks the references between sections and lists
+every problem at once. A broken file stops the page with that message, and `ddev composer test` fails on it. An
+optional text that is left empty counts as not set.
 
 ## Top level
 
@@ -71,6 +72,9 @@ modes:
 A control id is the key of its stored results. Renaming an id orphans its results, which the API and the report
 then skip.
 
+A symptom is stored by its text. After a rename the page leaves the old text out, and the next change to such a
+fault removes it from the stored result. Until then the API and the report still return it.
+
 ## Map
 
 The map is a CSS grid of panels, and each panel is an SVG drawing of shapes.
@@ -116,7 +120,8 @@ Every control from `modes` has to appear either as a shape with its id or in `of
 | `label` | `x y text`, optional `style` | Text, not interactive |
 | `decor` | `x y w h`, optional `style` | Rectangle, not interactive |
 
-`label` and `decor` must not have an id. `style` is one of `plain`, `in`, `hdr`, `decor` and `front`, which are
+`label` and `decor` must not have an id. A `label` takes the `style` `plain`, which is the default, `in` for text on
+a control or `hdr` for a heading. A `decor` takes `decor`, which is the default, or the paler `front`. The styles are
 classes in `assets/styles/app.css`. Coordinates are in viewBox units. The drawing code is
 `assets/checklist/shapes.js`.
 

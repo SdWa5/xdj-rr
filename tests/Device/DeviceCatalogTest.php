@@ -50,6 +50,25 @@ final class DeviceCatalogTest extends TestCase
         self::assertNull($catalog->get('other'));
     }
 
+    public function testEmptyOptionalTextCountsAsItsDefault(): void
+    {
+        $definition = self::minimalDefinition();
+        $definition['summary'] = null;
+        $definition['footer'] = null;
+        $definition['intro']['note'] = null;
+        $definition['kinds']['button'] += ['hint' => null, 'placeholder' => null];
+        $definition['modes'][0] += ['how' => null, 'scale' => ['marks' => ['000'], 'label' => null]];
+        $definition['modes'][0]['groups'][0]['items'][0]['extra'] = null;
+        $definition['map'] += ['description' => null, 'heat_legend' => null];
+
+        $device = $this->catalogWith('mini', $definition)->get('mini');
+
+        self::assertNotNull($device);
+        self::assertSame('', $device->summary());
+        self::assertSame('What you saw', $device->definition()['kinds']['button']['placeholder']);
+        self::assertStringNotContainsString('null', json_encode($device->definition(), \JSON_THROW_ON_ERROR));
+    }
+
     /**
      * @return iterable<string, array{callable(array<string, mixed>): array<string, mixed>, string}>
      */
@@ -70,6 +89,16 @@ final class DeviceCatalogTest extends TestCase
 
             return $d;
         }, 'Control id "play" is used twice'];
+        yield 'duplicate mode key' => [static function (array $d): array {
+            $d['modes'][] = $d['modes'][0];
+
+            return $d;
+        }, 'Mode key "m1" is used twice'];
+        yield 'duplicate panel key' => [static function (array $d): array {
+            $d['map']['panels'][] = $d['map']['panels'][0];
+
+            return $d;
+        }, 'Panel key "front" is used twice'];
         yield 'invalid control id' => [static function (array $d): array {
             $d['modes'][0]['groups'][0]['items'][0]['id'] = 'Play Button';
 
@@ -136,6 +165,15 @@ final class DeviceCatalogTest extends TestCase
 
         $this->expectException(InvalidDeviceException::class);
         $this->expectExceptionMessage('Device file typo.yaml is invalid');
+        (new DeviceCatalog($this->directory))->all();
+    }
+
+    public function testFileMustHoldAMapping(): void
+    {
+        file_put_contents($this->directory.'/prose.yaml', "just a sentence\n");
+
+        $this->expectException(InvalidDeviceException::class);
+        $this->expectExceptionMessage('The file does not hold a mapping.');
         (new DeviceCatalog($this->directory))->all();
     }
 

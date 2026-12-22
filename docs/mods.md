@@ -18,7 +18,7 @@ different button combo from the service test mode (DECK 1 MEMORY + DECK 1 TEMPO 
 [RRMODS](https://github.com/DJJohanLi/RRMODS) v1.1.0 (GPLv3, not affiliated with AlphaTheta) is a
 **RAM-only** mod. It loads from a FAT32 stick with `autoexec.bin` and `RRMODS.txt` at the root,
 inserted after the unit has fully booted. Nothing is written to the unit, so a **power-cycle
-returns it to stock**. It switches on features the hardware already has:
+returns it to stock**. It switches on features the hardware already has and adds a few new ones:
 
 - **All 8 Beat FX** (stock reaches 3): hold **BEAT ◀ + ▶** ~1.2 s to select.
 - **12 extra Color FX in 4 banks**: hold a Color FX button ~1 s to switch bank.
@@ -41,7 +41,7 @@ test can still behave differently live:
 
 | Control | Stock | With RRMODS (held / SHIFT) |
 |---|---|---|
-| SHIFT + MEMORY | recall memory cue | slip on/off |
+| SHIFT + MEMORY | store memory cue | slip on/off |
 | SHIFT + DELETE | delete memory cue | reverse / censor |
 | SHIFT + AUX knob | aux gain | vinyl brake / spin-up time |
 | BEAT ◀ + ▶ (hold) | step beat value | Beat FX select (all 8) |
@@ -50,3 +50,6 @@ test can still behave differently live:
 
 A faulty control in the checklist keeps its documented workaround; RRMODS adds capability but is not
 a repair.
+
+The checklist names AUX TRIM, MIC LEVEL and the two MIC EQ knobs as donor candidates. RRMODS gives all
+of them but MIC LEVEL a job, so only MIC LEVEL is a donor without a loss there.

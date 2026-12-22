@@ -5,7 +5,9 @@
  * from the API, and saves every mark right away. Map and list show the same state; marking either updates both.
  */
 
-import { cleanEntry, detailParts, emptyEntry, NOTE_MAX, summarize, withNote, withStatus, withSymptom } from './entries.js';
+import {
+    cleanEntry, detailParts, emptyEntry, NOTE_MAX, showsNote, summarize, withNote, withStatus, withSymptom,
+} from './entries.js';
 import { describeShape } from './shapes.js';
 import { createStore } from './store.js';
 
@@ -60,11 +62,12 @@ export function initChecklist(root) {
     /* ---------- State ---------- */
 
     let state = {};
-    let loaded = false;
+    // Shown instead of taking a mark while the stored results are missing, and empty once they are loaded
+    let refusal = 'The saved results are still loading, so this mark was not taken. Try again in a moment.';
     let pendingWrites = 0;
     const failedWrites = new Map();
     const rows = {};
-    const noteTimers = {};
+    const noteTimers = new Map();
     const mapShapes = {};
     let selectedId = null;
 
@@ -113,8 +116,9 @@ export function initChecklist(root) {
             'aria-label': `Note for ${control.name}`,
             placeholder: kind.placeholder,
         });
-        note.addEventListener('input', () => onNoteInput(control.id, note.value));
-        note.addEventListener('change', () => flushNote(control.id, note.value));
+        note.addEventListener('input', () => onNoteInput(control.id));
+        note.addEventListener('change', () => flushNote(control.id));
+        note.addEventListener('blur', () => renderRow(control.id));
         detail.appendChild(note);
 
         const hint = el('p', { class: 'hint' });
@@ -125,7 +129,7 @@ export function initChecklist(root) {
         okButton.addEventListener('click', () => setStatus(control.id, 'ok'));
         badButton.addEventListener('click', () => setStatus(control.id, 'fault'));
 
-        rows[control.id] = { row, ok: okButton, bad: badButton, detail, chips: chipButtons, note };
+        rows[control.id] = { row, ok: okButton, bad: badButton, detail, chips: chipButtons, note, faultOnly: [chips, hint] };
         return row;
     }
 
@@ -176,7 +180,11 @@ export function initChecklist(root) {
         ref.row.setAttribute('data-state', entry.status);
         ref.ok.setAttribute('aria-pressed', String(entry.status === 'ok'));
         ref.bad.setAttribute('aria-pressed', String(entry.status === 'fault'));
-        ref.detail.hidden = entry.status !== 'fault';
+        // An emptied note keeps its field until the field is left, so it does not vanish while typing
+        ref.detail.hidden = !showsNote(entry) && document.activeElement !== ref.note;
+        for (const node of ref.faultOnly) {
+            node.hidden = entry.status !== 'fault';
+        }
         for (const [symptom, chip] of Object.entries(ref.chips)) {
             chip.setAttribute('aria-pressed', String(entry.symptoms.includes(symptom)));
         }
@@ -216,8 +224,8 @@ export function initChecklist(root) {
     /* ---------- Edits and saving ---------- */
 
     function apply(id, next) {
-        if (!loaded) {
-            setSaveText('The saved results are still loading, so this mark was not taken. Try again in a moment.', true);
+        if (refusal) {
+            setSaveText(refusal, true);
             renderRow(id);
             return;
         }
@@ -235,16 +243,24 @@ export function initChecklist(root) {
         apply(id, withSymptom(entryOf(id), symptom));
     }
 
-    function onNoteInput(id, value) {
-        clearTimeout(noteTimers[id]);
-        noteTimers[id] = setTimeout(() => flushNote(id, value), NOTE_DELAY_MS);
+    function onNoteInput(id) {
+        clearTimeout(noteTimers.get(id));
+        noteTimers.set(id, setTimeout(() => flushNote(id), NOTE_DELAY_MS));
     }
 
-    function flushNote(id, value) {
-        clearTimeout(noteTimers[id]);
-        const next = withNote(entryOf(id), value);
+    function flushNote(id) {
+        clearTimeout(noteTimers.get(id));
+        noteTimers.delete(id);
+        const next = withNote(entryOf(id), rows[id].note.value);
         if (next !== null) {
             apply(id, next);
+        }
+    }
+
+    /** On a navigation Chromium sends the focused field no change event, so notes still waiting go out here. */
+    function flushPendingNotes() {
+        for (const id of noteTimers.keys()) {
+            flushNote(id);
         }
     }
 
@@ -278,15 +294,16 @@ export function initChecklist(root) {
             const next = {};
             for (const [id, raw] of Object.entries(checks)) {
                 if (items[id]) {
-                    next[id] = cleanEntry(raw);
+                    next[id] = cleanEntry(raw, kinds[items[id].kind].symptoms);
                 }
             }
             state = next;
-            loaded = true;
+            refusal = '';
             renderAll();
             setSaveText('Marks save to this app right away.');
         }, (error) => {
-            setSaveText(`Couldn't load the saved results (${error.message}). Reload the page to try again.`, true);
+            refusal = `Couldn't load the saved results (${error.message}). Reload the page to try again.`;
+            setSaveText(refusal, true);
         });
     }
 
@@ -418,4 +435,6 @@ export function initChecklist(root) {
     buildMap();
     renderAll();
     load();
+    // Unlike pagehide this also fires when the page goes to the background, where a phone may end it
+    document.addEventListener('visibilitychange', flushPendingNotes);
 }

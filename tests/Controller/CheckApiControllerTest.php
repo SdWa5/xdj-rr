@@ -2,6 +2,8 @@
 
 namespace App\Tests\Controller;
 
+use App\Entity\CheckResult;
+use App\Entity\CheckStatus;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -11,13 +13,15 @@ final class CheckApiControllerTest extends WebTestCase
     private const API = '/api/devices/xdj-rr/checks';
 
     private KernelBrowser $client;
+    private EntityManagerInterface $entityManager;
 
     protected function setUp(): void
     {
         $this->client = self::createClient();
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
         self::assertInstanceOf(EntityManagerInterface::class, $entityManager);
-        $entityManager->getConnection()->executeStatement('DELETE FROM check_result');
+        $this->entityManager = $entityManager;
+        $this->entityManager->getConnection()->executeStatement('DELETE FROM check_result');
     }
 
     public function testEmptyListIsAnObject(): void
@@ -52,6 +56,24 @@ final class CheckApiControllerTest extends WebTestCase
         self::assertSame(['status' => 'ok', 'symptoms' => []], array_intersect_key($checks['ch1-hi'], ['status' => 1, 'symptoms' => 1]));
     }
 
+    public function testChangingAResultMovesItsDate(): void
+    {
+        $before = new \DateTimeImmutable('2026-11-15 10:00:00');
+        $this->store('ch1-hi', $before);
+        self::assertSame($before->format(\DateTimeInterface::ATOM), $this->listChecks()['ch1-hi']['updatedAt']);
+
+        $saved = $this->put('ch1-hi', ['status' => 'ok']);
+
+        self::assertGreaterThan($before, new \DateTimeImmutable($saved['updatedAt']));
+    }
+
+    public function testResultOfARemovedControlIsNotListed(): void
+    {
+        $this->store('removed-control', new \DateTimeImmutable());
+
+        self::assertSame([], $this->listChecks());
+    }
+
     public function testBlankResultDeletesTheRow(): void
     {
         $this->put('ch1-hi', ['status' => 'ok']);
@@ -74,11 +96,14 @@ final class CheckApiControllerTest extends WebTestCase
      */
     public static function rejectedWrites(): iterable
     {
+        yield 'missing status' => ['ch1-hi', ['note' => 'dark since May'], 422];
+        yield 'misspelt status' => ['ch1-hi', ['state' => 'fault', 'symptoms' => [], 'note' => ''], 422];
         yield 'symptoms without a fault' => ['ch1-hi', ['status' => 'ok', 'symptoms' => ['Jumps']], 422];
         yield 'symptom of another kind' => ['ch1-hi', ['status' => 'fault', 'symptoms' => ['LED dead']], 422];
         yield 'unknown status' => ['ch1-hi', ['status' => 'broken'], 422];
         yield 'note too long' => ['ch1-hi', ['status' => 'fault', 'note' => str_repeat('x', 501)], 422];
         yield 'symptoms not strings' => ['ch1-hi', ['status' => 'fault', 'symptoms' => [42]], 422];
+        yield 'too many symptoms' => ['ch1-hi', ['status' => 'fault', 'symptoms' => array_fill(0, 21, 'Jumps')], 422];
         yield 'unknown control' => ['no-such-control', ['status' => 'ok'], 404];
     }
 
@@ -99,6 +124,14 @@ final class CheckApiControllerTest extends WebTestCase
         $this->client->request('GET', '/api/devices/no-such-device/checks');
 
         self::assertResponseStatusCodeSame(404);
+    }
+
+    private function store(string $controlId, \DateTimeImmutable $updatedAt): void
+    {
+        $result = new CheckResult('xdj-rr', $controlId);
+        $result->update(CheckStatus::Fault, [], '', $updatedAt);
+        $this->entityManager->persist($result);
+        $this->entityManager->flush();
     }
 
     /**

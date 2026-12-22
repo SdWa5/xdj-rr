@@ -20,7 +20,8 @@ use Symfony\Component\Routing\Attribute\Route;
  * JSON API for the marked results of a device. The checklist page and app:checks:report read the same data.
  *
  * Errors come back as JSON with title, status and detail through the serializer's error renderer, because every
- * route here has the json format.
+ * route here has the json format. A path or method that matches no route has no format, so its error is HTML
+ * unless the request accepts JSON.
  */
 #[Route('/api/devices/{slug}/checks', requirements: ['slug' => '[a-z0-9-]+'], format: 'json')]
 final class CheckApiController extends AbstractController

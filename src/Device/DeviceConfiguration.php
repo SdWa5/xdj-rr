@@ -11,6 +11,8 @@ use Symfony\Component\Config\Definition\ConfigurationInterface;
  *
  * It checks structure and types only. References between sections, such as a map shape naming an unknown
  * control, are checked by DeviceValidator. The format is described in docs/devices.md.
+ *
+ * An optional text that is left empty in YAML arrives as null and counts as its default (treatNullLike).
  */
 final class DeviceConfiguration implements ConfigurationInterface
 {
@@ -26,16 +28,16 @@ final class DeviceConfiguration implements ConfigurationInterface
             ->children()
                 ->scalarNode('name')->isRequired()->cannotBeEmpty()->end()
                 ->scalarNode('title')->isRequired()->cannotBeEmpty()->end()
-                ->scalarNode('summary')->defaultValue('')->end()
+                ->scalarNode('summary')->defaultValue('')->treatNullLike('')->end()
                 ->arrayNode('intro')
                     ->isRequired()
                     ->children()
                         ->scalarNode('title')->isRequired()->cannotBeEmpty()->end()
                         ->arrayNode('steps')->isRequired()->requiresAtLeastOneElement()->scalarPrototype()->end()->end()
-                        ->scalarNode('note')->defaultValue('')->end()
+                        ->scalarNode('note')->defaultValue('')->treatNullLike('')->end()
                     ->end()
                 ->end()
-                ->scalarNode('footer')->defaultValue('')->end()
+                ->scalarNode('footer')->defaultValue('')->treatNullLike('')->end()
                 ->append($this->kindsNode())
                 ->append($this->modesNode())
                 ->append($this->mapNode())
@@ -55,8 +57,8 @@ final class DeviceConfiguration implements ConfigurationInterface
             ->arrayPrototype()
                 ->children()
                     ->arrayNode('symptoms')->isRequired()->requiresAtLeastOneElement()->scalarPrototype()->end()->end()
-                    ->scalarNode('hint')->defaultValue('')->end()
-                    ->scalarNode('placeholder')->defaultValue('What you saw')->end()
+                    ->scalarNode('hint')->defaultValue('')->treatNullLike('')->end()
+                    ->scalarNode('placeholder')->defaultValue('What you saw')->treatNullLike('What you saw')->end()
                     ->booleanNode('donor')->defaultFalse()->end()
                 ->end()
             ->end();
@@ -75,11 +77,11 @@ final class DeviceConfiguration implements ConfigurationInterface
                     ->scalarNode('key')->isRequired()->cannotBeEmpty()->end()
                     ->scalarNode('badge')->isRequired()->cannotBeEmpty()->end()
                     ->scalarNode('title')->isRequired()->cannotBeEmpty()->end()
-                    ->scalarNode('how')->defaultValue('')->end()
+                    ->scalarNode('how')->defaultValue('')->treatNullLike('')->end()
                     ->arrayNode('scale')
                         ->children()
                             ->arrayNode('marks')->isRequired()->requiresAtLeastOneElement()->scalarPrototype()->end()->end()
-                            ->scalarNode('label')->defaultValue('')->end()
+                            ->scalarNode('label')->defaultValue('')->treatNullLike('')->end()
                         ->end()
                     ->end()
                     ->arrayNode('groups')
@@ -102,7 +104,7 @@ final class DeviceConfiguration implements ConfigurationInterface
                                             ->end()
                                             ->scalarNode('name')->isRequired()->cannotBeEmpty()->end()
                                             ->scalarNode('kind')->isRequired()->cannotBeEmpty()->end()
-                                            ->scalarNode('extra')->defaultValue('')->end()
+                                            ->scalarNode('extra')->defaultValue('')->treatNullLike('')->end()
                                         ->end()
                                     ->end()
                                 ->end()
@@ -121,8 +123,8 @@ final class DeviceConfiguration implements ConfigurationInterface
         $node
             ->isRequired()
             ->children()
-                ->scalarNode('description')->defaultValue('')->end()
-                ->scalarNode('heat_legend')->defaultValue('')->end()
+                ->scalarNode('description')->defaultValue('')->treatNullLike('')->end()
+                ->scalarNode('heat_legend')->defaultValue('')->treatNullLike('')->end()
                 ->scalarNode('columns')->isRequired()->cannotBeEmpty()->end()
                 ->arrayNode('areas')->isRequired()->requiresAtLeastOneElement()->scalarPrototype()->end()->end()
                 ->arrayNode('off_panel')

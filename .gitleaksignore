@@ -1,0 +1,3 @@
+# The APP_SECRET that Symfony's recipe commits for the dev environment. It signs nothing outside a developer's machine,
+# and the app has no production environment. The entry names file, rule and line, so the rest of the file is scanned.
+.env.dev:generic-api-key:3

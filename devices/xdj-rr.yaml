@@ -4,8 +4,8 @@
 # appear on the map or in map.off_panel. Strings in hint, extra, intro.steps and intro.note may hold inline HTML
 # (<b>, <span class="key">), because they are rendered as HTML.
 #
-# Sources: the XDJ-RR operating instructions and the service manual's test mode (modes 1 to 8). Map positions are
-# approximated from the manual's drawings, not measured on the unit.
+# Sources: the XDJ-RR operating instructions and the service manual's test mode (modes 1 to 8). The map is schematic.
+# It groups the controls by section, and some of them sit elsewhere on the unit.
 
 name: "Pioneer XDJ-RR"
 title: "XDJ-RR Test Run"
@@ -470,7 +470,7 @@ modes:
                   name: "CROSS FADER CURVE"
                   kind: switch
                 - id: sw-aux
-                  name: "AUX (LINE / PORTABLE)"
+                  name: "AUX (OFF / LINE / PORTABLE)"
                   kind: switch
                 - id: sw-fx-select
                   name: "BEAT EFFECTS selector"
@@ -576,7 +576,7 @@ modes:
 
 # Panel drawing. Coordinates are SVG user units inside each panel's width and height.
 map:
-    description: "A drawing of the unit with every control from the list below. Positions are approximated from the manual's drawings. Tap a control to mark it or see its fix, and the colors follow your marks."
+    description: "A schematic drawing of the unit with every control from the list below. Some controls sit elsewhere on the real panel. Tap a control to mark it or see its fix, and the colors follow your marks."
     heat_legend: "Probably used most: pad 1 holds hot cue A, the first slot"
     columns: "1fr 1.1fr 1fr"
     areas: ["d1 sc d2", "d1 mx d2"]
@@ -691,8 +691,8 @@ map:
               - {type: button, id: beat-back, x: 296, y: 184, w: 26, h: 15, label: "◀", inside: true}
               - {type: button, id: beat-fwd, x: 326, y: 184, w: 26, h: 15, label: "▶", inside: true}
               - {type: label, x: 324, y: 208, text: "BEAT"}
-              - {type: rotary, id: sw-fx-select, cx: 324, cy: 240, label: "FX SELECT"}
-              - {type: rotary, id: sw-fx-channel, cx: 324, cy: 292, label: "FX CHANNEL"}
+              - {type: slide, id: sw-fx-select, cx: 324, cy: 240, label: "FX SELECT"}
+              - {type: slide, id: sw-fx-channel, cx: 324, cy: 292, label: "FX CHANNEL"}
               - {type: knob, id: fx-level, cx: 324, cy: 342, r: 12, label: "LEVEL/DEPTH"}
               - {type: button, id: fx-onoff, x: 300, y: 374, w: 48, h: 18, label: "FX ON", inside: true}
               - {type: hfader, id: xfader, cx: 180, cy: 512, w: 110, label: "CROSSFADER"}

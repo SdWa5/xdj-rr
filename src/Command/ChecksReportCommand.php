@@ -8,10 +8,14 @@ use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Formatter\OutputFormatter;
+use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
  * Prints the marked results of a device, as a table for people or as JSON for scripts and agents.
+ *
+ * Notes are free text, so they go out escaped or raw. The console formatter would swallow tags like <info>.
  */
 #[AsCommand(name: 'app:checks:report', description: 'Lists the marked controls of a device, faults first')]
 final class ChecksReportCommand
@@ -73,7 +77,7 @@ final class ChecksReportCommand
                     'note' => $row['note'],
                     'updatedAt' => $row['updatedAt'],
                 ], $rows),
-            ], \JSON_PRETTY_PRINT | \JSON_UNESCAPED_UNICODE | \JSON_UNESCAPED_SLASHES | \JSON_THROW_ON_ERROR));
+            ], \JSON_PRETTY_PRINT | \JSON_UNESCAPED_UNICODE | \JSON_UNESCAPED_SLASHES | \JSON_THROW_ON_ERROR), OutputInterface::OUTPUT_RAW);
 
             return Command::SUCCESS;
         }
@@ -83,14 +87,14 @@ final class ChecksReportCommand
         if ([] !== $rows) {
             $io->table(
                 ['Mode', 'Group', 'Control', 'Status', 'Symptoms', 'Note'],
-                array_map(static fn (array $row): array => [
+                array_map(static fn (array $row): array => array_map(OutputFormatter::escape(...), [
                     $row['mode'],
                     $row['group'],
                     $row['name'],
                     $row['status'],
                     implode(', ', $row['symptoms']),
                     $row['note'],
-                ], $rows),
+                ]), $rows),
             );
         }
 

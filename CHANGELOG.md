@@ -7,9 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
 ### Added
 
-- TODO: the pinned GitHub Actions still target Node 20 (proposal).
+- A note that outlives its fault keeps its field in the list, where it can be read and cleared.
+- `composer.json` requires `ext-pdo_sqlite`.
+- Git ignores the editor folders `.idea` and `.vscode`.
+- TODO: the pinned GitHub Actions still target Node 20, and some controls sit elsewhere on the map than on the unit
+  (proposals).
+
+### Changed
+
+- `PUT /api/devices/{slug}/checks/{controlId}` requires `status` and answers 422 without it. A missing or misspelt key
+  used to reset the control.
+- XDJ-RR: the map says that it is schematic and draws the two BEAT FX selectors as slide switches, and the AUX switch
+  names its OFF position.
+- The secret scan covers `.env.dev` and skips only the dev secret that Symfony commits there.
+
+### Removed
+
+- TODO: the section about going public.
+
+### Fixed
+
+- A note typed less than a second before the page was closed, reloaded or left was lost in some browsers.
+- A fault could not be saved any more after one of its symptoms was renamed in the device file.
+- After the stored results failed to load, a press on a control claimed that they were still loading.
+- An optional text left empty in a device file showed up as `null`.
+- `app:checks:report` dropped console markup such as `<info>` from notes, in the table and in the JSON.
+- Two tests failed with a further device file that sorts before `xdj-rr.yaml`.
+- `README.md` and `docs/` described some API errors, the check of a device file, the label styles and the functions of
+  RRMODS wrong.
 
 ## [0.1.0] - 2026-12-22
 

@@ -9,8 +9,11 @@ export function emptyEntry() {
     return { status: 'untested', symptoms: [], note: '' };
 }
 
-/** Turns untrusted data, such as an API response, into a valid entry. */
-export function cleanEntry(raw) {
+/**
+ * Turns untrusted data, such as an API response, into a valid entry. Symptoms the control does not offer are
+ * dropped, because the API refuses every write that still holds one, such as after a symptom was renamed.
+ */
+export function cleanEntry(raw, offeredSymptoms) {
     const entry = emptyEntry();
     if (!raw || typeof raw !== 'object') {
         return entry;
@@ -19,7 +22,7 @@ export function cleanEntry(raw) {
         entry.status = raw.status;
     }
     if (Array.isArray(raw.symptoms)) {
-        entry.symptoms = raw.symptoms.filter((symptom) => typeof symptom === 'string');
+        entry.symptoms = raw.symptoms.filter((symptom) => offeredSymptoms.includes(symptom));
     }
     if (typeof raw.note === 'string') {
         entry.note = raw.note.slice(0, NOTE_MAX);
@@ -27,11 +30,7 @@ export function cleanEntry(raw) {
     return entry;
 }
 
-export function isBlank(entry) {
-    return entry.status === 'untested' && entry.symptoms.length === 0 && entry.note === '';
-}
-
-/** Pressing the active status again resets to untested. Symptoms only survive on a fault. */
+/** Pressing the active status again resets to untested. Symptoms only survive on a fault, the note always does. */
 export function withStatus(entry, status) {
     const next = { ...entry, symptoms: [...entry.symptoms] };
     next.status = entry.status === status ? 'untested' : status;
@@ -52,6 +51,11 @@ export function withSymptom(entry, label) {
 export function withNote(entry, value) {
     const note = value.trim().slice(0, NOTE_MAX);
     return note === entry.note ? null : { ...entry, note };
+}
+
+/** A fault takes a note, and a note that outlived its fault has to stay readable and removable. */
+export function showsNote(entry) {
+    return entry.status === 'fault' || entry.note !== '';
 }
 
 /** Symptoms followed by the note, for summaries. */
