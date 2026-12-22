@@ -1,0 +1,737 @@
+# Pioneer XDJ-RR: service test mode checklist and panel map.
+#
+# Format: docs/devices.md. Checked by tests/Device/DeviceCatalogTest.php, which also requires every control to
+# appear on the map or in map.off_panel. Strings in hint, extra, intro.steps and intro.note may hold inline HTML
+# (<b>, <span class="key">), because they are rendered as HTML.
+#
+# Sources: the XDJ-RR operating instructions and the service manual's test mode (modes 1 to 8). Map positions are
+# approximated from the manual's drawings, not measured on the unit.
+
+name: "Pioneer XDJ-RR"
+title: "XDJ-RR Test Run"
+summary: "All-in-one DJ system, checked through the service test mode."
+
+intro:
+    title: "Start the test mode"
+    steps:
+        - "Switch the unit off."
+        - "Hold <span class=\"key\">DECK 1 MEMORY</span> and <span class=\"key\">DECK 1 TEMPO RANGE</span>, then press and hold the power switch until it starts. It opens in mode 1."
+        - "Turn the rotary selector to change modes. Work through the sections below."
+        - "Mark each control <b>OK</b> or <b>Fault</b>. For a fault, tap what you saw and add the number where it happens."
+        - "Switch the unit off to leave. The service manual used for this list does not say how to exit, so this is an assumption."
+    note: "If the test mode won't start, DECK 1 MEMORY or DECK 1 TEMPO RANGE may be the fault. Mark them in mode 5 below."
+
+footer: "Sources are the XDJ-RR operating instructions and service manual. Donor suggestions only work when the marking on the donor part matches the worn one. Prices are from parts dealers."
+
+# Symptom chips, fix hint and note placeholder per kind of control. donor marks rarely used parts.
+kinds:
+    button:
+        symptoms:
+            - "No reaction"
+            - "Triggers twice"
+            - "Needs a hard press"
+            - "LED dead"
+        hint: "<b>Fix:</b> a new tact switch, which costs cents."
+        placeholder: "When it happens, e.g. only every third press"
+    pad:
+        symptoms:
+            - "No reaction"
+            - "Triggers twice"
+            - "Needs a hard press"
+            - "LED dead"
+        hint: "<b>Fix:</b> clean or replace the pad's switch."
+        placeholder: "When it happens, e.g. only every third press"
+    jogTouch:
+        symptoms:
+            - "Not detected"
+            - "Stays on"
+            - "Comes and goes"
+        hint: "<b>Fix:</b> clean the metal top first, which the manual names as the first cause. <b>Workaround:</b> switch VINYL off with JOG MODE. Touching the top then does nothing, and the outer ring still bends the pitch."
+        placeholder: "Where it happens, e.g. jumps at 2A0"
+    jogRotate:
+        symptoms:
+            - "Skips"
+            - "Wrong direction"
+            - "No reading"
+        hint: "<b>Fix:</b> the service manual uses a photo interrupter for this. Clean it, or else replace it."
+        placeholder: "Where it happens, e.g. jumps at 2A0"
+    pot:
+        symptoms:
+            - "Jumps"
+            - "Flickers at rest"
+            - "Dead spot"
+            - "Misses 000 or 3FF"
+        hint: "<b>Fix:</b> contact cleaner first. <b>Donor:</b> AUX TRIM or MIC LEVEL, if the marking on the pot body matches. A new pot costs about €10–16."
+        placeholder: "Where it happens, e.g. jumps at 2A0"
+    potDetent:
+        symptoms:
+            - "Jumps"
+            - "Flickers at rest"
+            - "Dead spot"
+            - "Misses 000 or 3FF"
+        hint: "<b>Fix:</b> contact cleaner first. <b>Donor:</b> MIC EQ HI or LOW, if the marking on the pot body matches. A new pot costs about €10–16."
+        placeholder: "Where it happens, e.g. jumps at 2A0"
+    donor:
+        symptoms:
+            - "Jumps"
+            - "Flickers at rest"
+            - "Dead spot"
+            - "Misses 000 or 3FF"
+        hint: "Rarely used, so this is a <b>donor candidate</b>. A faulty one is out as a donor."
+        placeholder: "Where it happens, e.g. jumps at 2A0"
+        donor: true
+    fader:
+        symptoms:
+            - "Jumps"
+            - "Flickers at rest"
+            - "Dead spot"
+            - "Misses 000 or 3FF"
+            - "Scratchy"
+        hint: "<b>Fix:</b> fader cleaner through the slot first. Swapping with the other channel only moves the wear. Otherwise a new fader."
+        placeholder: "Where it happens, e.g. jumps at 2A0"
+    crossfader:
+        symptoms:
+            - "Jumps"
+            - "Flickers at rest"
+            - "Dead spot"
+            - "Misses 000 or 3FF"
+            - "Scratchy"
+        hint: "<b>Workaround:</b> set CROSS FADER CURVE to THRU and mix with the channel faders. <b>Fix:</b> the crossfader sits on its own small board, so it can be replaced on its own."
+        placeholder: "Where it happens, e.g. jumps at 2A0"
+    tempo:
+        symptoms:
+            - "Jumps"
+            - "Flickers at rest"
+            - "Dead spot"
+            - "Misses 000 or 3FF"
+            - "Scratchy"
+        hint: "<b>Fix:</b> cleaner first. Otherwise a new slider. One retailer lists DCV1011 for the XDJ-RR."
+        placeholder: "Where it happens, e.g. jumps at 2A0"
+    switch:
+        symptoms:
+            - "Wrong position shown"
+            - "Flickers"
+            - "Stiff"
+        hint: "<b>Fix:</b> contact cleaner first, or else replace the switch."
+        placeholder: "Where it happens, e.g. jumps at 2A0"
+    encoder:
+        symptoms:
+            - "Skips"
+            - "Counts the wrong way"
+        hint: "<b>Fix:</b> clean or replace the encoder."
+        placeholder: "Where it happens, e.g. jumps at 2A0"
+    ucom:
+        symptoms:
+            - "NG shown"
+        hint: "NG means a jog controller chip fault. Press EFFECT ON/OFF to move on. This needs a repair, not a swap."
+        placeholder: "Where it happens, e.g. jumps at 2A0"
+    display:
+        symptoms:
+            - "Dead LED"
+            - "Dead pixels"
+            - "Wrong color"
+        hint: "Note which LED, or where on the screen."
+        placeholder: "Where it happens, e.g. jumps at 2A0"
+    analog:
+        symptoms:
+            - "Crackles"
+            - "Drops out"
+        hint: "Not in the test mode, so check it by ear with a mic. Rarely used, so it's also a <b>donor candidate</b> if its marking matches."
+        placeholder: "Where it happens, e.g. jumps at 2A0"
+        donor: true
+
+# One section per service test mode, in the order the rotary selector reaches them.
+modes:
+    - key: m1
+      badge: "MODE 1"
+      title: "Versions and jog chips"
+      how: "Read the screen. A jog controller chip problem shows as NG."
+      groups:
+          - name: "Self check"
+            items:
+                - id: jog-ucom
+                  name: "JOG uCom check"
+                  kind: ucom
+    - key: m2
+      badge: "MODE 2–4"
+      title: "LEDs and display"
+      how: "Mode 2 turns everything off, mode 3 turns everything on, mode 4 cycles screen colors with the rotary selector. Some USB and browse LEDs stay dim in mode 2 on purpose."
+      groups:
+          - name: "Lights"
+            items:
+                - id: leds-display
+                  name: "LEDs and screen"
+                  kind: display
+    - key: m5
+      badge: "MODE 5"
+      title: "Buttons and jog dials"
+      how: "Press each button, and its LED should light. Touch and spin both jog dials. Watch for buttons that don't react or trigger twice."
+      groups:
+          - name: "Deck 1"
+            items:
+                - id: d1-cue-call-back
+                  name: "CUE/LOOP CALL ◀ (LOOP 1/2X)"
+                  kind: button
+                - id: d1-cue-call-fwd
+                  name: "CUE/LOOP CALL ▶ (LOOP 2X)"
+                  kind: button
+                - id: d1-delete
+                  name: "DELETE"
+                  kind: button
+                - id: d1-memory
+                  name: "MEMORY"
+                  kind: button
+                  extra: "This button starts the test mode, so if the mode won't start, check it first."
+                - id: d1-jog-mode
+                  name: "JOG MODE (VINYL)"
+                  kind: button
+                - id: d1-sync
+                  name: "SYNC / INST.DOUBLES"
+                  kind: button
+                - id: d1-master
+                  name: "MASTER"
+                  kind: button
+                - id: d1-tempo-range
+                  name: "TEMPO RANGE"
+                  kind: button
+                  extra: "This button starts the test mode, so if the mode won't start, check it first."
+                - id: d1-master-tempo
+                  name: "MASTER TEMPO"
+                  kind: button
+                - id: d1-hot-cue
+                  name: "HOT CUE (CALL)"
+                  kind: button
+                - id: d1-beat-loop
+                  name: "BEAT LOOP"
+                  kind: button
+                - id: d1-slip-loop
+                  name: "SLIP LOOP"
+                  kind: button
+                - id: d1-beat-jump
+                  name: "BEAT JUMP"
+                  kind: button
+                - id: d1-pad1
+                  name: "Pad 1"
+                  kind: pad
+                  extra: "<b>Workaround:</b> keep hot cues off slots A and E in rekordbox. Slot A is the first slot, so this pad probably does most of the work."
+                - id: d1-pad2
+                  name: "Pad 2"
+                  kind: pad
+                  extra: "<b>Workaround:</b> keep hot cues off slots B and F in rekordbox."
+                - id: d1-pad3
+                  name: "Pad 3"
+                  kind: pad
+                  extra: "<b>Workaround:</b> keep hot cues off slots C and G in rekordbox."
+                - id: d1-pad4
+                  name: "Pad 4"
+                  kind: pad
+                  extra: "<b>Workaround:</b> keep hot cues off slots D and H in rekordbox."
+                - id: d1-play
+                  name: "PLAY/PAUSE"
+                  kind: button
+                  extra: "There is no workaround for this one, so the switch has to be replaced."
+                - id: d1-cue
+                  name: "CUE"
+                  kind: button
+                  extra: "There is no workaround for this one, so the switch has to be replaced."
+                - id: d1-shift
+                  name: "SHIFT"
+                  kind: button
+                - id: d1-search-back
+                  name: "SEARCH ◀◀"
+                  kind: button
+                - id: d1-search-fwd
+                  name: "SEARCH ▶▶"
+                  kind: button
+                - id: d1-track-back
+                  name: "TRACK SEARCH ◀"
+                  kind: button
+                - id: d1-track-fwd
+                  name: "TRACK SEARCH ▶"
+                  kind: button
+                - id: d1-reloop
+                  name: "RELOOP/EXIT"
+                  kind: button
+                - id: d1-loop-in
+                  name: "LOOP IN / 4BEAT"
+                  kind: button
+                  extra: "<b>Workaround:</b> use BEAT LOOP mode on the pads."
+                - id: d1-loop-out
+                  name: "LOOP OUT"
+                  kind: button
+                  extra: "<b>Workaround:</b> use BEAT LOOP mode on the pads."
+                - id: d1-jog-touch
+                  name: "Jog dial touch"
+                  kind: "jogTouch"
+                - id: d1-jog-rotate
+                  name: "Jog dial rotation"
+                  kind: "jogRotate"
+          - name: "Deck 2"
+            items:
+                - id: d2-cue-call-back
+                  name: "CUE/LOOP CALL ◀ (LOOP 1/2X)"
+                  kind: button
+                - id: d2-cue-call-fwd
+                  name: "CUE/LOOP CALL ▶ (LOOP 2X)"
+                  kind: button
+                - id: d2-delete
+                  name: "DELETE"
+                  kind: button
+                - id: d2-memory
+                  name: "MEMORY"
+                  kind: button
+                - id: d2-jog-mode
+                  name: "JOG MODE (VINYL)"
+                  kind: button
+                - id: d2-sync
+                  name: "SYNC / INST.DOUBLES"
+                  kind: button
+                - id: d2-master
+                  name: "MASTER"
+                  kind: button
+                - id: d2-tempo-range
+                  name: "TEMPO RANGE"
+                  kind: button
+                - id: d2-master-tempo
+                  name: "MASTER TEMPO"
+                  kind: button
+                - id: d2-hot-cue
+                  name: "HOT CUE (CALL)"
+                  kind: button
+                - id: d2-beat-loop
+                  name: "BEAT LOOP"
+                  kind: button
+                - id: d2-slip-loop
+                  name: "SLIP LOOP"
+                  kind: button
+                - id: d2-beat-jump
+                  name: "BEAT JUMP"
+                  kind: button
+                - id: d2-pad1
+                  name: "Pad 1"
+                  kind: pad
+                  extra: "<b>Workaround:</b> keep hot cues off slots A and E in rekordbox. Slot A is the first slot, so this pad probably does most of the work."
+                - id: d2-pad2
+                  name: "Pad 2"
+                  kind: pad
+                  extra: "<b>Workaround:</b> keep hot cues off slots B and F in rekordbox."
+                - id: d2-pad3
+                  name: "Pad 3"
+                  kind: pad
+                  extra: "<b>Workaround:</b> keep hot cues off slots C and G in rekordbox."
+                - id: d2-pad4
+                  name: "Pad 4"
+                  kind: pad
+                  extra: "<b>Workaround:</b> keep hot cues off slots D and H in rekordbox."
+                - id: d2-play
+                  name: "PLAY/PAUSE"
+                  kind: button
+                  extra: "There is no workaround for this one, so the switch has to be replaced."
+                - id: d2-cue
+                  name: "CUE"
+                  kind: button
+                  extra: "There is no workaround for this one, so the switch has to be replaced."
+                - id: d2-shift
+                  name: "SHIFT"
+                  kind: button
+                - id: d2-search-back
+                  name: "SEARCH ◀◀"
+                  kind: button
+                - id: d2-search-fwd
+                  name: "SEARCH ▶▶"
+                  kind: button
+                - id: d2-track-back
+                  name: "TRACK SEARCH ◀"
+                  kind: button
+                - id: d2-track-fwd
+                  name: "TRACK SEARCH ▶"
+                  kind: button
+                - id: d2-reloop
+                  name: "RELOOP/EXIT"
+                  kind: button
+                - id: d2-loop-in
+                  name: "LOOP IN / 4BEAT"
+                  kind: button
+                  extra: "<b>Workaround:</b> use BEAT LOOP mode on the pads."
+                - id: d2-loop-out
+                  name: "LOOP OUT"
+                  kind: button
+                  extra: "<b>Workaround:</b> use BEAT LOOP mode on the pads."
+                - id: d2-jog-touch
+                  name: "Jog dial touch"
+                  kind: "jogTouch"
+                - id: d2-jog-rotate
+                  name: "Jog dial rotation"
+                  kind: "jogRotate"
+          - name: "Browse section"
+            items:
+                - id: browse
+                  name: "BROWSE (SEARCH)"
+                  kind: button
+                - id: tag-list
+                  name: "TAG LIST"
+                  kind: button
+                - id: info
+                  name: "INFO"
+                  kind: button
+                - id: menu
+                  name: "MENU (UTILITY)"
+                  kind: button
+                - id: deck12
+                  name: "DECK1/2"
+                  kind: button
+                - id: back
+                  name: "BACK"
+                  kind: button
+                - id: tag-track
+                  name: "TAG TRACK/REMOVE"
+                  kind: button
+                - id: selector-press
+                  name: "Rotary selector (press)"
+                  kind: button
+                - id: load1
+                  name: "LOAD 1"
+                  kind: button
+                - id: load2
+                  name: "LOAD 2"
+                  kind: button
+                - id: quantize
+                  name: "QUANTIZE"
+                  kind: button
+                - id: time-mode
+                  name: "TIME MODE (AUTO CUE)"
+                  kind: button
+                - id: usb1
+                  name: "USB1"
+                  kind: button
+                - id: usb2
+                  name: "USB2"
+                  kind: button
+                - id: midi
+                  name: "MIDI"
+                  kind: button
+                - id: rekordbox
+                  name: rekordbox
+                  kind: button
+          - name: "Mixer and effects"
+            items:
+                - id: cue-ch1
+                  name: "CUE CH1 (headphones)"
+                  kind: button
+                - id: cue-ch2
+                  name: "CUE CH2 (headphones)"
+                  kind: button
+                - id: scfx-dub
+                  name: "DUB ECHO"
+                  kind: button
+                - id: scfx-pitch
+                  name: "PITCH"
+                  kind: button
+                - id: scfx-noise
+                  name: "NOISE"
+                  kind: button
+                - id: scfx-filter
+                  name: "FILTER"
+                  kind: button
+                - id: beat-back
+                  name: "BEAT ◀"
+                  kind: button
+                - id: beat-fwd
+                  name: "BEAT ▶"
+                  kind: button
+                - id: fx-onoff
+                  name: "Beat FX ON/OFF"
+                  kind: button
+          - name: "Recording and USB"
+            items:
+                - id: master-rec
+                  name: "MASTER REC (WAKE UP)"
+                  kind: button
+                - id: track-mark
+                  name: "TRACK MARK"
+                  kind: button
+                - id: usb1-stop
+                  name: "USB1 STOP"
+                  kind: button
+                - id: usb2-stop
+                  name: "USB2 STOP"
+                  kind: button
+    - key: m6
+      badge: "MODE 6"
+      title: "Switches"
+      how: "Move each switch through all positions. The screen should show each position, e.g. OFF, ON and TALK OVER for the mic switch."
+      groups:
+          - name: "Switches"
+            items:
+                - id: sw-mic
+                  name: "MIC (OFF / ON / TALK OVER)"
+                  kind: switch
+                - id: sw-xcurve
+                  name: "CROSS FADER CURVE"
+                  kind: switch
+                - id: sw-aux
+                  name: "AUX (LINE / PORTABLE)"
+                  kind: switch
+                - id: sw-fx-select
+                  name: "BEAT EFFECTS selector"
+                  kind: switch
+                - id: sw-fx-channel
+                  name: "Effect channel selector"
+                  kind: switch
+    - key: m7
+      badge: "MODE 7"
+      title: "Knobs and faders"
+      how: "Turn each control slowly from one end to the other. A healthy one counts up smoothly. Then let go for a few seconds, and the number should hold still. A worn one jumps, flickers, has dead spots or misses an end."
+      scale:
+          marks: ["000", "~200 middle", "3FF"]
+          label: "Readout runs from 000 to 3FF in hexadecimal; detented knobs sit near the middle"
+      groups:
+          - name: "Channel 1"
+            items:
+                - id: ch1-trim
+                  name: "TRIM"
+                  kind: pot
+                - id: ch1-hi
+                  name: "EQ HI"
+                  kind: "potDetent"
+                - id: ch1-mid
+                  name: "EQ MID"
+                  kind: "potDetent"
+                - id: ch1-low
+                  name: "EQ LOW"
+                  kind: "potDetent"
+                - id: ch1-color
+                  name: "COLOR"
+                  kind: "potDetent"
+                - id: ch1-fader
+                  name: "Channel fader"
+                  kind: fader
+                - id: d1-tempo
+                  name: "TEMPO slider (deck 1)"
+                  kind: tempo
+          - name: "Channel 2"
+            items:
+                - id: ch2-trim
+                  name: "TRIM"
+                  kind: pot
+                - id: ch2-hi
+                  name: "EQ HI"
+                  kind: "potDetent"
+                - id: ch2-mid
+                  name: "EQ MID"
+                  kind: "potDetent"
+                - id: ch2-low
+                  name: "EQ LOW"
+                  kind: "potDetent"
+                - id: ch2-color
+                  name: "COLOR"
+                  kind: "potDetent"
+                - id: ch2-fader
+                  name: "Channel fader"
+                  kind: fader
+                - id: d2-tempo
+                  name: "TEMPO slider (deck 2)"
+                  kind: tempo
+          - name: "Master, mic and headphones"
+            items:
+                - id: mic-eq-hi
+                  name: "MIC EQ HI"
+                  kind: donor
+                - id: mic-eq-low
+                  name: "MIC EQ LOW"
+                  kind: donor
+                - id: hp-mix
+                  name: "HEADPHONES MIXING"
+                  kind: "potDetent"
+                - id: hp-level
+                  name: "HEADPHONES LEVEL"
+                  kind: pot
+                - id: aux-trim
+                  name: "AUX TRIM"
+                  kind: donor
+                - id: xfader
+                  name: "Crossfader"
+                  kind: crossfader
+                - id: fx-level
+                  name: "LEVEL/DEPTH"
+                  kind: pot
+                - id: master-level
+                  name: "MASTER LEVEL"
+                  kind: pot
+          - name: "Not in the test mode"
+            items:
+                - id: mic-level
+                  name: "MIC LEVEL"
+                  kind: analog
+    - key: m8
+      badge: "MODE 8"
+      title: "Rotary selector"
+      how: "Turn the rotary selector both ways. The value should count evenly in each direction without skipping."
+      groups:
+          - name: "Encoder"
+            items:
+                - id: selector-turn
+                  name: "Rotary selector (turning)"
+                  kind: encoder
+
+# Panel drawing. Coordinates are SVG user units inside each panel's width and height.
+map:
+    description: "A drawing of the unit with every control from the list below. Positions are approximated from the manual's drawings. Tap a control to mark it or see its fix, and the colors follow your marks."
+    heat_legend: "Probably used most: pad 1 holds hot cue A, the first slot"
+    columns: "1fr 1.1fr 1fr"
+    areas: ["d1 sc d2", "d1 mx d2"]
+    off_panel:
+        - {id: jog-ucom, label: "JOG uCom check (mode 1)"}
+    panels:
+        - key: deck1
+          title: "Deck 1"
+          area: d1
+          width: 340
+          height: 460
+          shapes:
+              - {type: button, id: d1-loop-in, x: 16, y: 16, w: 46, h: 18, label: "LOOP IN"}
+              - {type: button, id: d1-loop-out, x: 66, y: 16, w: 46, h: 18, label: "LOOP OUT"}
+              - {type: button, id: d1-reloop, x: 116, y: 16, w: 46, h: 18, label: "RELOOP/EXIT"}
+              - {type: button, id: d1-cue-call-back, x: 200, y: 16, w: 36, h: 18, label: "CALL ◀"}
+              - {type: button, id: d1-cue-call-fwd, x: 240, y: 16, w: 36, h: 18, label: "CALL ▶"}
+              - {type: button, id: d1-track-back, x: 16, y: 56, w: 34, h: 18, label: "TRACK ◀"}
+              - {type: button, id: d1-track-fwd, x: 54, y: 56, w: 34, h: 18, label: "TRACK ▶"}
+              - {type: button, id: d1-search-back, x: 98, y: 56, w: 34, h: 18, label: "SEARCH ◀◀"}
+              - {type: button, id: d1-search-fwd, x: 136, y: 56, w: 34, h: 18, label: "▶▶"}
+              - {type: button, id: d1-delete, x: 200, y: 56, w: 36, h: 18, label: "DELETE"}
+              - {type: button, id: d1-memory, x: 240, y: 56, w: 36, h: 18, label: "MEMORY"}
+              - {type: button, id: d1-jog-mode, x: 290, y: 16, w: 40, h: 18, label: "VINYL"}
+              - {type: button, id: d1-sync, x: 290, y: 56, w: 40, h: 18, label: "SYNC"}
+              - {type: button, id: d1-master, x: 290, y: 96, w: 40, h: 18, label: "MASTER"}
+              - {type: button, id: d1-tempo-range, x: 290, y: 136, w: 40, h: 18, label: "RANGE"}
+              - {type: button, id: d1-master-tempo, x: 290, y: 176, w: 40, h: 18, label: "M.TEMPO"}
+              - {type: vfader, id: d1-tempo, y: 225, cx: 310, h: 200, label: "TEMPO"}
+              - {type: ring, id: d1-jog-rotate, cx: 150, cy: 205, r: 80, width: 16, label: "JOG"}
+              - {type: round, id: d1-jog-touch, cx: 150, cy: 205, r: 58, label: "TOUCH"}
+              - {type: button, id: d1-shift, x: 16, y: 312, w: 48, h: 16, label: "SHIFT"}
+              - {type: button, id: d1-hot-cue, x: 92, y: 312, w: 44, h: 16, label: "HOT CUE"}
+              - {type: button, id: d1-beat-loop, x: 140, y: 312, w: 44, h: 16, label: "BEAT LOOP"}
+              - {type: button, id: d1-slip-loop, x: 188, y: 312, w: 44, h: 16, label: "SLIP LOOP"}
+              - {type: button, id: d1-beat-jump, x: 236, y: 312, w: 44, h: 16, label: "BEAT JUMP"}
+              - {type: pad, id: d1-pad1, x: 92, y: 352, w: 44, h: 44, label: "1", heat: true}
+              - {type: pad, id: d1-pad2, x: 140, y: 352, w: 44, h: 44, label: "2"}
+              - {type: pad, id: d1-pad3, x: 188, y: 352, w: 44, h: 44, label: "3"}
+              - {type: pad, id: d1-pad4, x: 236, y: 352, w: 44, h: 44, label: "4"}
+              - {type: round, id: d1-cue, cx: 40, cy: 374, r: 19, label: "CUE"}
+              - {type: round, id: d1-play, cx: 40, cy: 427, r: 19, label: "▶ ‖"}
+        - key: screen
+          title: "Display and browse"
+          area: sc
+          width: 360
+          height: 236
+          shapes:
+              - {type: decor, x: 16, y: 8, w: 44, h: 10}
+              - {type: button, id: usb1-stop, x: 64, y: 6, w: 34, h: 14, label: "USB1 STOP"}
+              - {type: decor, x: 118, y: 8, w: 44, h: 10}
+              - {type: button, id: usb2-stop, x: 166, y: 6, w: 34, h: 14, label: "USB2 STOP"}
+              - {type: button, id: master-rec, x: 228, y: 6, w: 52, h: 14, label: "MASTER REC"}
+              - {type: button, id: track-mark, x: 288, y: 6, w: 56, h: 14, label: "TRACK MARK"}
+              - {type: button, id: leds-display, x: 76, y: 44, w: 208, h: 128, label: "DISPLAY AND LEDS", inside: true}
+              - {type: button, id: browse, x: 16, y: 48, w: 50, h: 16, label: "BROWSE", inside: true}
+              - {type: button, id: tag-list, x: 16, y: 80, w: 50, h: 16, label: "TAG LIST", inside: true}
+              - {type: button, id: info, x: 16, y: 112, w: 50, h: 16, label: "INFO", inside: true}
+              - {type: button, id: menu, x: 16, y: 144, w: 50, h: 16, label: "MENU", inside: true}
+              - {type: ring, id: selector-turn, cx: 322, cy: 60, r: 18, width: 7}
+              - {type: round, id: selector-press, cx: 322, cy: 60, r: 8}
+              - {type: label, x: 322, y: 91, text: "SELECTOR"}
+              - {type: button, id: back, x: 298, y: 100, w: 50, h: 16, label: "BACK", inside: true}
+              - {type: button, id: tag-track, x: 298, y: 124, w: 50, h: 16, label: "TAG TRACK", inside: true}
+              - {type: button, id: deck12, x: 298, y: 148, w: 50, h: 16, label: "DECK 1/2", inside: true}
+              - {type: button, id: load1, x: 16, y: 186, w: 50, h: 16, label: "LOAD 1", inside: true}
+              - {type: button, id: usb1, x: 74, y: 186, w: 44, h: 16, label: "USB1", inside: true}
+              - {type: button, id: usb2, x: 124, y: 186, w: 44, h: 16, label: "USB2", inside: true}
+              - {type: button, id: midi, x: 174, y: 186, w: 44, h: 16, label: "MIDI", inside: true}
+              - {type: button, id: rekordbox, x: 224, y: 186, w: 66, h: 16, label: rekordbox, inside: true}
+              - {type: button, id: load2, x: 298, y: 186, w: 50, h: 16, label: "LOAD 2", inside: true}
+              - {type: button, id: quantize, x: 74, y: 210, w: 66, h: 16, label: "QUANTIZE", inside: true}
+              - {type: button, id: time-mode, x: 146, y: 210, w: 80, h: 16, label: "TIME MODE", inside: true}
+        - key: mixer
+          title: "Mixer"
+          area: mx
+          width: 360
+          height: 590
+          shapes:
+              - {type: slide, id: sw-mic, cx: 36, cy: 30, label: "MIC"}
+              - {type: knob, id: mic-level, cx: 100, cy: 30, r: 11, label: "MIC LEVEL"}
+              - {type: knob, id: mic-eq-hi, cx: 150, cy: 30, r: 11, label: "MIC HI"}
+              - {type: knob, id: mic-eq-low, cx: 200, cy: 30, r: 11, label: "MIC LOW"}
+              - {type: label, x: 120, y: 64, text: "CH1", style: hdr}
+              - {type: label, x: 240, y: 64, text: "CH2", style: hdr}
+              - {type: slide, id: sw-aux, cx: 36, cy: 92, label: "AUX"}
+              - {type: knob, id: aux-trim, cx: 36, cy: 140, r: 12, label: "AUX TRIM"}
+              - {type: button, id: scfx-dub, x: 14, y: 174, w: 44, h: 16, label: "DUB ECHO", inside: true}
+              - {type: button, id: scfx-pitch, x: 14, y: 200, w: 44, h: 16, label: "PITCH", inside: true}
+              - {type: button, id: scfx-noise, x: 14, y: 226, w: 44, h: 16, label: "NOISE", inside: true}
+              - {type: button, id: scfx-filter, x: 14, y: 252, w: 44, h: 16, label: "FILTER", inside: true}
+              - {type: knob, id: hp-mix, cx: 36, cy: 302, r: 12, label: "HP MIXING"}
+              - {type: knob, id: hp-level, cx: 36, cy: 352, r: 12, label: "HP LEVEL"}
+              - {type: knob, id: ch1-trim, cx: 120, cy: 92, r: 13, label: "TRIM"}
+              - {type: knob, id: ch1-hi, cx: 120, cy: 140, r: 13, label: "HI"}
+              - {type: knob, id: ch1-mid, cx: 120, cy: 188, r: 13, label: "MID"}
+              - {type: knob, id: ch1-low, cx: 120, cy: 236, r: 13, label: "LOW"}
+              - {type: knob, id: ch1-color, cx: 120, cy: 292, r: 14, label: "COLOR"}
+              - {type: button, id: cue-ch1, x: 100, y: 330, w: 40, h: 16, label: "CUE", inside: true}
+              - {type: vfader, id: ch1-fader, y: 372, cx: 120, h: 112, label: "FADER"}
+              - {type: knob, id: ch2-trim, cx: 240, cy: 92, r: 13, label: "TRIM"}
+              - {type: knob, id: ch2-hi, cx: 240, cy: 140, r: 13, label: "HI"}
+              - {type: knob, id: ch2-mid, cx: 240, cy: 188, r: 13, label: "MID"}
+              - {type: knob, id: ch2-low, cx: 240, cy: 236, r: 13, label: "LOW"}
+              - {type: knob, id: ch2-color, cx: 240, cy: 292, r: 14, label: "COLOR"}
+              - {type: button, id: cue-ch2, x: 220, y: 330, w: 40, h: 16, label: "CUE", inside: true}
+              - {type: vfader, id: ch2-fader, y: 372, cx: 240, h: 112, label: "FADER"}
+              - {type: decor, x: 173, y: 90, w: 5, h: 210}
+              - {type: decor, x: 182, y: 90, w: 5, h: 210}
+              - {type: knob, id: master-level, cx: 324, cy: 92, r: 13, label: "MASTER"}
+              - {type: decor, x: 321, y: 122, w: 6, h: 48}
+              - {type: button, id: beat-back, x: 296, y: 184, w: 26, h: 15, label: "◀", inside: true}
+              - {type: button, id: beat-fwd, x: 326, y: 184, w: 26, h: 15, label: "▶", inside: true}
+              - {type: label, x: 324, y: 208, text: "BEAT"}
+              - {type: rotary, id: sw-fx-select, cx: 324, cy: 240, label: "FX SELECT"}
+              - {type: rotary, id: sw-fx-channel, cx: 324, cy: 292, label: "FX CHANNEL"}
+              - {type: knob, id: fx-level, cx: 324, cy: 342, r: 12, label: "LEVEL/DEPTH"}
+              - {type: button, id: fx-onoff, x: 300, y: 374, w: 48, h: 18, label: "FX ON", inside: true}
+              - {type: hfader, id: xfader, cx: 180, cy: 512, w: 110, label: "CROSSFADER"}
+              - {type: decor, x: 0, y: 548, w: 360, h: 42, style: front}
+              - {type: label, x: 64, y: 569, text: "FRONT EDGE"}
+              - {type: slide, id: sw-xcurve, cx: 200, cy: 566, label: "CROSSFADER CURVE"}
+        - key: deck2
+          title: "Deck 2"
+          area: d2
+          width: 340
+          height: 460
+          shapes:
+              - {type: button, id: d2-loop-in, x: 16, y: 16, w: 46, h: 18, label: "LOOP IN"}
+              - {type: button, id: d2-loop-out, x: 66, y: 16, w: 46, h: 18, label: "LOOP OUT"}
+              - {type: button, id: d2-reloop, x: 116, y: 16, w: 46, h: 18, label: "RELOOP/EXIT"}
+              - {type: button, id: d2-cue-call-back, x: 200, y: 16, w: 36, h: 18, label: "CALL ◀"}
+              - {type: button, id: d2-cue-call-fwd, x: 240, y: 16, w: 36, h: 18, label: "CALL ▶"}
+              - {type: button, id: d2-track-back, x: 16, y: 56, w: 34, h: 18, label: "TRACK ◀"}
+              - {type: button, id: d2-track-fwd, x: 54, y: 56, w: 34, h: 18, label: "TRACK ▶"}
+              - {type: button, id: d2-search-back, x: 98, y: 56, w: 34, h: 18, label: "SEARCH ◀◀"}
+              - {type: button, id: d2-search-fwd, x: 136, y: 56, w: 34, h: 18, label: "▶▶"}
+              - {type: button, id: d2-delete, x: 200, y: 56, w: 36, h: 18, label: "DELETE"}
+              - {type: button, id: d2-memory, x: 240, y: 56, w: 36, h: 18, label: "MEMORY"}
+              - {type: button, id: d2-jog-mode, x: 290, y: 16, w: 40, h: 18, label: "VINYL"}
+              - {type: button, id: d2-sync, x: 290, y: 56, w: 40, h: 18, label: "SYNC"}
+              - {type: button, id: d2-master, x: 290, y: 96, w: 40, h: 18, label: "MASTER"}
+              - {type: button, id: d2-tempo-range, x: 290, y: 136, w: 40, h: 18, label: "RANGE"}
+              - {type: button, id: d2-master-tempo, x: 290, y: 176, w: 40, h: 18, label: "M.TEMPO"}
+              - {type: vfader, id: d2-tempo, y: 225, cx: 310, h: 200, label: "TEMPO"}
+              - {type: ring, id: d2-jog-rotate, cx: 150, cy: 205, r: 80, width: 16, label: "JOG"}
+              - {type: round, id: d2-jog-touch, cx: 150, cy: 205, r: 58, label: "TOUCH"}
+              - {type: button, id: d2-shift, x: 16, y: 312, w: 48, h: 16, label: "SHIFT"}
+              - {type: button, id: d2-hot-cue, x: 92, y: 312, w: 44, h: 16, label: "HOT CUE"}
+              - {type: button, id: d2-beat-loop, x: 140, y: 312, w: 44, h: 16, label: "BEAT LOOP"}
+              - {type: button, id: d2-slip-loop, x: 188, y: 312, w: 44, h: 16, label: "SLIP LOOP"}
+              - {type: button, id: d2-beat-jump, x: 236, y: 312, w: 44, h: 16, label: "BEAT JUMP"}
+              - {type: pad, id: d2-pad1, x: 92, y: 352, w: 44, h: 44, label: "1", heat: true}
+              - {type: pad, id: d2-pad2, x: 140, y: 352, w: 44, h: 44, label: "2"}
+              - {type: pad, id: d2-pad3, x: 188, y: 352, w: 44, h: 44, label: "3"}
+              - {type: pad, id: d2-pad4, x: 236, y: 352, w: 44, h: 44, label: "4"}
+              - {type: round, id: d2-cue, cx: 40, cy: 374, r: 19, label: "CUE"}
+              - {type: round, id: d2-play, cx: 40, cy: 427, r: 19, label: "▶ ‖"}

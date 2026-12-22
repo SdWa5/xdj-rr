@@ -1,0 +1,93 @@
+{% extends 'base.html.twig' %}
+
+{#
+    Static texts come from the device file and render here. The list of controls and the panel map are drawn by
+    assets/checklist/page.js from the JSON in #device-data, and results load from and save to api_url.
+#}
+
+{% block title %}{{ definition.title }}{% endblock %}
+
+{% block body %}
+    {% set map = definition.map %}
+    {% set has_donors = definition.kinds|filter(kind => kind.donor)|length > 0 %}
+    {% set map_areas = map.areas|map(row => '"' ~ row ~ '"')|join(' ') %}
+
+    <div class="bar">
+        <div class="wrap">
+            <div class="bar-top">
+                <h1><a class="home" href="{{ path('device_index') }}" aria-label="All devices">‹</a> {{ definition.title }}</h1>
+                <div class="counts"><strong id="checked">0</strong> of <span id="total">0</span> checked · <span class="faults">faults: <strong id="faultCount">0</strong></span></div>
+            </div>
+            <div class="progress" aria-hidden="true"><span id="progressFill"></span></div>
+            <nav class="jump" id="jump" aria-label="Jump to test mode"></nav>
+            <div class="save" id="saveState" role="status">Loading saved results…</div>
+        </div>
+    </div>
+
+    <main data-checklist data-api-url="{{ api_url }}">
+        <section class="map-section" aria-labelledby="mapTitle">
+            <div class="wrap wide">
+                <div class="map-head">
+                    <h2 id="mapTitle">Panel map</h2>
+                    {% if map.description %}<p>{{ map.description }}</p>{% endif %}
+                </div>
+                <div class="legend" aria-label="Legend">
+                    <span><i class="sw" aria-hidden="true"></i>Not checked</span>
+                    <span><i class="sw ok" aria-hidden="true"></i>OK</span>
+                    <span><i class="sw bad" aria-hidden="true"></i>Fault</span>
+                    {% if has_donors %}<span><i class="sw donor" aria-hidden="true"></i>Donor candidate</span>{% endif %}
+                    {% if map.heat_legend %}<span><i class="sw heat" aria-hidden="true"></i>{{ map.heat_legend }}</span>{% endif %}
+                </div>
+                <nav class="map-nav" id="mapNav" aria-label="Map sections"></nav>
+                <div class="map-scroller" id="mapScroller" style="--map-columns: {{ map.columns }}; --map-areas: {{ map_areas }};"></div>
+                <div class="map-foot">
+                    {% if map.off_panel is not empty %}
+                        <div class="offpanel-row" id="offPanel"><span>Not on the panel:</span></div>
+                    {% endif %}
+                    <div class="map-card" id="mapCard" aria-live="polite">
+                        <p class="mc-empty" id="mcEmpty">Tap a control on the map to see its state and fix.</p>
+                        <div class="mc-body" id="mcBody" hidden>
+                            <div class="mc-head"><span class="mode-badge" id="mcMode"></span><h3 id="mcName"></h3></div>
+                            <p class="mc-group" id="mcGroup"></p>
+                            <div class="mc-actions">
+                                <div class="seg" role="group" aria-label="Result for the selected control">
+                                    <button type="button" class="b-ok" id="mcOk" aria-pressed="false">OK</button>
+                                    <button type="button" class="b-bad" id="mcBad" aria-pressed="false">Fault</button>
+                                </div>
+                                <a href="#" id="mcLink">Add details in the list</a>
+                            </div>
+                            <p class="mc-detail" id="mcDetail" hidden></p>
+                            <p class="hint" id="mcHint"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap">
+            <section class="intro" aria-labelledby="startTitle">
+                <h2 id="startTitle">{{ definition.intro.title }}</h2>
+                <ol class="steps">
+                    {% for step in definition.intro.steps %}
+                        <li>{{ step|raw }}</li>
+                    {% endfor %}
+                </ol>
+                {% if definition.intro.note %}<p class="note-box">{{ definition.intro.note|raw }}</p>{% endif %}
+            </section>
+
+            <section class="summary" aria-labelledby="sumTitle">
+                <h2 id="sumTitle">Faults so far</h2>
+                <p id="sumEmpty">None marked yet. Faults you mark show up here with their fix.</p>
+                <ul class="fault-list" id="faultList"></ul>
+            </section>
+
+            <div class="modes" id="modes"></div>
+
+            {% if definition.footer %}
+                <footer><p>{{ definition.footer }}</p></footer>
+            {% endif %}
+        </div>
+    </main>
+
+    <script type="application/json" id="device-data">{{ client_json|raw }}</script>
+{% endblock %}

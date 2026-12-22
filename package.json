@@ -1,0 +1,9 @@
+{
+    "name": "sdwa5-xdj-rr-assets",
+    "private": true,
+    "type": "module",
+    "description": "Browser code of the sdwa5-xdj-rr checklist. No build step and no dependencies, AssetMapper serves assets/ as is.",
+    "scripts": {
+        "test": "node --test assets/tests/*.test.js"
+    }
+}

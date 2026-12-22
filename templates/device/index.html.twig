@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="bar">
+        <div class="wrap">
+            <div class="bar-top"><h1>Device checks</h1></div>
+        </div>
+    </div>
+    <main>
+        <div class="wrap">
+            <p class="mode-how">Pick a device to run its test checklist. Each device is a file in <code>devices/</code>.</p>
+            {% if devices is empty %}
+                <p class="note-box">No device files found in <code>devices/</code>.</p>
+            {% else %}
+                <ul class="device-list">
+                    {% for device in devices %}
+                        <li>
+                            <a href="{{ path('device_show', {slug: device.slug}) }}">
+                                <span class="dl-name">{{ device.name }}</span>
+                                {% if device.summary %}<span class="dl-detail">{{ device.summary }}</span>{% endif %}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    </main>
+{% endblock %}
