@@ -1,0 +1,31 @@
+{% import 'docs/_shapes.svg.twig' as shapes %}
+{#
+    The waveform of the PLAY screen, 536 columns wide, once with the playhead at column 268 as in the stock firmware and
+    once at column 144 as in RRMODS. Both show the same moment of the same track.
+#}
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="392" viewBox="0 0 640 392" font-family="Arial, Liberation Sans, sans-serif" font-size="20">
+<rect width="640" height="392" fill="{{ mode.ground }}"/>
+{% for lane in [
+    {y: 0, playhead: 268, name: 'Playhead in the middle, as stock', ahead: 'track ahead'},
+    {y: 172, playhead: 144, name: 'Playhead on the left, as RRMODS starts', ahead: '46 % more of the track ahead'},
+] %}
+{% set x = lane.playhead / 536 * 640 %}
+<g transform="translate(0 {{ lane.y }})">
+<text y="19" fill="{{ mode.ink }}">{{ lane.name }}</text>
+<rect x=".5" y="30" width="639" height="98" rx="6" fill="#000" stroke="#2c2c37"/>
+{{ shapes.wave(rrmods.track, 0, 32, 640, 94, 536, 268 - lane.playhead) }}
+<path d="M{{ x }} 26V132" stroke="#ff4d4d" stroke-width="3"/>
+<path d="M{{ x + 3 }} 145H636M628 139l9 6-9 6" fill="none" stroke="{{ shapes.color('screen') }}" stroke-width="3"/>
+{% set middle = (x + 640) / 2 %}
+{% set width = lane.ahead|length * 10 + 14 %}
+<rect x="{{ middle - width / 2 }}" y="134" width="{{ width }}" height="22" fill="{{ mode.ground }}"/>
+<text x="{{ middle }}" y="152" text-anchor="middle" fill="{{ mode.ink }}">{{ lane.ahead }}</text>
+</g>
+{% endfor %}
+<g fill="{{ mode.muted }}">
+{% for x, band in {'60': ['#2053d9', 'Bass'], '260': ['#f2aa3c', 'Mids'], '460': ['#fff', 'Highs']} %}
+<rect x="{{ x }}" y="361" width="20" height="20" rx="4" fill="{{ band[0] }}" stroke="{{ mode.line }}"/>
+<text x="{{ x + 30 }}" y="378">{{ band[1] }}</text>
+{% endfor %}
+</g>
+</svg>

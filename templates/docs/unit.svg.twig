@@ -1,0 +1,197 @@
+{% import 'docs/_shapes.svg.twig' as shapes %}
+{% import _self as panel %}
+{#
+    The XDJ-RR from above with the places where RRMODS adds something. One unit is 0.61 mm. Every control stands where
+    the maker's operating instructions show it (DRI1568-A, page 10), the drawing is our own.
+#}
+
+{% macro paint(kind) %}
+    {%- if kind == 'shift' -%}
+        fill="#2c2c37" stroke="#fff" stroke-width="4"
+    {%- elseif kind -%}
+        fill="{{ _self.color(kind) }}" stroke="{{ _self.color(kind) }}" stroke-width="9" stroke-opacity=".4"
+    {%- else -%}
+        fill="#2c2c37" stroke="#6c6c7e" stroke-width="1.5"
+    {%- endif -%}
+{% endmacro %}
+
+{% macro color(kind) %}
+    {%- import 'docs/_shapes.svg.twig' as shapes -%}
+    {{- shapes.color(kind) -}}
+{% endmacro %}
+
+{% macro key(x, y, width, height, kind = null) %}
+<rect x="{{ x - width / 2 }}" y="{{ y - height / 2 }}" width="{{ width }}" height="{{ height }}" rx="2.5" {{ _self.paint(kind) }}/>
+{% endmacro %}
+
+{% macro button(x, y, radius, kind = null) %}
+<circle cx="{{ x }}" cy="{{ y }}" r="{{ radius }}" {{ _self.paint(kind) }}/>
+{% endmacro %}
+
+{% macro knob(x, y, radius, kind = null, turn = 0) %}
+{{ _self.button(x, y, radius, kind) }}
+<path d="M0 {{ -radius }}V-3" transform="translate({{ x }} {{ y }}) rotate({{ turn }})" stroke="#fff" stroke-width="3"/>
+{% endmacro %}
+
+{% macro switch(x, y, kind = null) %}
+{{ _self.key(x, y, 30, 13, kind) }}
+<rect x="{{ x - 12 }}" y="{{ y - 4.5 }}" width="11" height="9" rx="1.5" fill="#fff"/>
+{% endmacro %}
+
+{% macro pin(x, y, number, kind) %}
+<circle cx="{{ x }}" cy="{{ y }}" r="19" fill="{{ _self.color(kind) }}" stroke="#08080c" stroke-width="3"/>
+<text x="{{ x }}" y="{{ y + 9.5 }}" font-size="27" font-weight="700" text-anchor="middle" fill="#08080c">{{ number }}</text>
+{% endmacro %}
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="736" viewBox="-15 -26 1056 736" font-family="Arial, Liberation Sans, sans-serif">
+<defs>
+<linearGradient id="body" x2="0" y2="1"><stop stop-color="#2b2b35"/><stop offset="1" stop-color="#17171d"/></linearGradient>
+<linearGradient id="plate" x2="0" y2="1"><stop stop-color="#24242d"/><stop offset="1" stop-color="#121217"/></linearGradient>
+</defs>
+<rect x="-15" y="-26" width="1056" height="736" fill="{{ mode.ground }}"/>
+
+{# The housing #}
+<rect y="63" width="1025" height="573" rx="9" fill="url(#body)" stroke="#6c6c7e" stroke-width="2"/>
+<rect x="294" width="439" height="217" rx="7" fill="url(#plate)" stroke="#6c6c7e" stroke-width="2"/>
+<rect x="384.5" y="219" width="257" height="411" rx="4" fill="url(#plate)" stroke="#4c4c5b" stroke-width="1.5"/>
+<path d="M445.5 226V580M578.5 226V580" stroke="#4c4c5b" stroke-width="1.5"/>
+<text x="55" y="104" font-size="20" font-weight="700" fill="#d5d5de">XDJ-RR</text>
+
+{# The microphone #}
+<rect x="20" y="115" width="211" height="73" rx="4" fill="none" stroke="#4c4c5b" stroke-width="1.5"/>
+{{ panel.switch(52, 151, 'effects') }}
+{{ panel.knob(106, 151, 13, null, -140) }}
+{{ panel.knob(155, 151, 13, 'effects') }}
+{{ panel.knob(204.5, 151, 13, 'effects') }}
+
+{# The USB sticks #}
+<rect x="820" y="114" width="185" height="99" rx="4" fill="none" stroke="#4c4c5b" stroke-width="1.5"/>
+{% for x in [846, 917] %}
+<rect x="{{ x - 17 }}" y="150" width="34" height="13" rx="2" fill="#0b0b0f" stroke="#6c6c7e" stroke-width="1.5"/>
+{{ panel.key(x, 196, 24, 11) }}
+{% endfor %}
+{{ panel.button(979, 155, 11) }}
+{{ panel.button(979, 196, 9) }}
+
+{# The screen and what stands around it #}
+{% for x, kind in {'424.5': null, '482.5': 'screen', '541': null, '599.5': 'screen'} %}
+{{ panel.key(x, 36.5, 49, 14, kind) }}
+{% endfor %}
+{{ panel.key(683, 36.5, 36, 14) }}
+{% for y in [49, 75, 101, 126.5] %}
+{{ panel.key(340.5, y, 35, 15) }}
+{% endfor %}
+{{ panel.button(340.5, 161, 8) }}
+{{ panel.button(340.5, 190.5, 7.5) }}
+{{ panel.key(670.5, 80, 24, 34) }}
+{{ panel.key(695.5, 80, 24, 34) }}
+{{ panel.button(683, 120, 31.5) }}
+{{ panel.button(683, 120, 19) }}
+{{ panel.key(664.5, 190.5, 25, 16) }}
+{{ panel.key(702, 190.5, 25, 16) }}
+<rect x="383" y="59.5" width="258" height="145.5" rx="3" fill="#000" stroke="{{ shapes.color('screen') }}" stroke-width="9" stroke-opacity=".4"/>
+{% for y in [66, 124] %}
+{{ shapes.wave(rrmods.track, 388, y, 248, 50, 536, 124) }}
+<path d="M454.5 {{ y - 2 }}v54" stroke="#ff4d4d" stroke-width="2"/>
+{% endfor %}
+<path d="M388 186h248M388 195h248" stroke="#2053d9" stroke-width="5" stroke-dasharray="9 2 4 1 14 3"/>
+
+{# Two decks #}
+{% for x in [0, 638.5] %}
+<g transform="translate({{ x }})">
+{{ panel.button(44, 252, 13) }}
+{{ panel.button(86, 252, 13) }}
+{{ panel.button(136, 252, 9) }}
+{{ panel.button(234, 252, 8) }}
+{{ panel.button(269, 252, 8) }}
+{{ panel.button(307, 252, 9, 'decks') }}
+{{ panel.button(340, 252, 9, 'decks') }}
+{{ panel.key(340, 300, 38, 24) }}
+{{ panel.button(324, 347, 12) }}
+{{ panel.button(356, 347, 12) }}
+{% for y in [377, 416] %}
+{{ panel.button(32, y, 10) }}
+{{ panel.button(58, y, 10) }}
+{% endfor %}
+{{ panel.key(45, 463, 36, 20, 'shift') }}
+{{ panel.button(49, 522, 23) }}
+{{ panel.button(49, 585, 23) }}
+<path d="M42 576v18l15-9z" fill="#7ee0a2"/>
+<path d="M40 522h18" stroke="#ffb648" stroke-width="5"/>
+{{ panel.button(340, 418, 8) }}
+{{ panel.button(340, 455, 8) }}
+<rect x="322.5" y="471" width="35" height="149" rx="4" fill="#0f0f14" stroke="#4c4c5b" stroke-width="1.5"/>
+<path d="M340 489V602" stroke="#6c6c7e" stroke-width="3"/>
+{{ panel.key(340, 545, 29, 30) }}
+<path d="M327 545h26" stroke="#fff" stroke-width="2"/>
+<g transform="translate(193 396.5)" fill="none">
+<circle r="117" fill="#101015" stroke="#6c6c7e" stroke-width="2"/>
+<circle r="102" stroke="#30303c" stroke-width="13" stroke-dasharray="24 16.05"/>
+<circle r="94" fill="url(#body)" stroke="#6c6c7e" stroke-width="1.5"/>
+<circle r="46" fill="#08080c" stroke="#4c4c5b" stroke-width="2"/>
+<path d="M0-40V-14" stroke="#fff" stroke-width="4"/>
+</g>
+{% for pad in 0..3 %}
+{{ panel.key(126.5 + 44 * pad, 542, 38, 13, pad in [1, 3] ? 'decks') }}
+{{ panel.key(126.5 + 44 * pad, 584.5, 38, 30, 'decks') }}
+{% endfor %}
+</g>
+{% endfor %}
+
+{# The mixer #}
+{{ panel.switch(414, 252.5, 'effects') }}
+{{ panel.knob(413.5, 291, 13, 'effects') }}
+{% for x in [402, 425.5] %}
+{{ panel.key(x, 389, 18, 12.5, 'effects') }}
+{{ panel.key(x, 422, 18, 12.5, 'effects') }}
+{{ panel.key(x, 561.5, 18, 13) }}
+{% endfor %}
+{{ panel.knob(413.5, 475, 13) }}
+{{ panel.knob(413.5, 521, 13, null, 30) }}
+{% for x, fader in {'479.5': 488, '545': 508} %}
+{{ panel.knob(x, 249.5, 12) }}
+{% for y in [291, 334, 377.5] %}
+{{ panel.knob(x, y, 13) }}
+{% endfor %}
+{{ panel.knob(x, 422, 14) }}
+<path d="M{{ x }} 468V548" stroke="#6c6c7e" stroke-width="3"/>
+{{ panel.key(x, fader, 35, 16) }}
+{% endfor %}
+{% for x, width in {'499': 26, '591': 38.5} %}
+<rect x="{{ x }}" y="274.5" width="{{ width }}" height="120" rx="3" fill="#0b0b0f" stroke="#4c4c5b" stroke-width="1.5"/>
+<path d="M{{ x + width * 0.3 }} 386V300M{{ x + width * 0.7 }} 386V310" stroke="#58c98a" stroke-width="5" stroke-dasharray="5 4"/>
+{% endfor %}
+<path d="M470 604h86" stroke="#6c6c7e" stroke-width="3"/>
+{{ panel.key(513, 604, 15, 38) }}
+{{ panel.knob(610.5, 252, 14, null, 20) }}
+{{ panel.key(598.5, 422, 18, 12, 'effects') }}
+{{ panel.key(622, 422, 18, 12, 'effects') }}
+{{ panel.switch(610, 458) }}
+{{ panel.switch(610, 487, 'effects') }}
+{{ panel.knob(610.5, 524, 14, 'effects') }}
+{{ panel.button(610.5, 572.5, 13) }}
+
+{# The numbers #}
+{{ panel.pin(646, 503, 1, 'effects') }}
+{{ panel.pin(369, 405.5, 2, 'effects') }}
+{{ panel.pin(372, 272, 3, 'effects') }}
+{{ panel.pin(259, 151, 4, 'effects') }}
+{% for x in [0, 638.5] %}
+{{ panel.pin(x + 301, 284, 5, 'decks') }}
+{{ panel.pin(x + 299, 563, 6, 'decks') }}
+{% endfor %}
+{{ panel.pin(384, 61, 7, 'screen') }}
+{{ panel.pin(482.5, 5, 8, 'screen') }}
+{{ panel.pin(599.5, 5, 9, 'screen') }}
+
+{# The key #}
+<g font-size="29" fill="{{ mode.ink }}">
+{% for x, entry in {'60': ['effects', 'Effects'], '310': ['decks', 'Decks'], '530': ['screen', 'Screen']} %}
+<rect x="{{ x }}" y="661" width="28" height="28" rx="6" fill="{{ shapes.color(entry[0]) }}"/>
+<text x="{{ x + 42 }}" y="685.5">{{ entry[1] }}</text>
+{% endfor %}
+<rect x="766" y="658" width="50" height="34" rx="6" fill="#17171d"/>
+<rect x="773" y="665" width="36" height="20" rx="2.5" {{ panel.paint('shift') }}/>
+<text x="830" y="685.5">SHIFT</text>
+</g>
+</svg>

@@ -1,0 +1,50 @@
+{% import 'docs/_shapes.svg.twig' as shapes %}
+{% import _self as chart %}
+{#
+    The banks of RRMODS.txt by the button that holds and the button that plays. Every effect shows the same two beats,
+    left with COLOR at 80 % to the left, right with COLOR at 80 % to the right.
+#}
+
+{% macro knob(x, y, turn, mode) %}
+<g transform="translate({{ x }} {{ y }})" fill="none" stroke="{{ mode.ink }}" stroke-width="3">
+<circle r="14"/>
+<path d="M0-13V-3" transform="rotate({{ turn }})"/>
+</g>
+{% endmacro %}
+
+{% set buttons = ['DUB ECHO', 'PITCH', 'NOISE', 'FILTER'] %}
+{% set cell = 154 %}
+{% set gap = 8 %}
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="604" viewBox="0 0 640 604" font-family="Arial, Liberation Sans, sans-serif" font-size="18">
+<rect width="640" height="604" fill="{{ mode.ground }}"/>
+{% for button in buttons %}
+<rect x="{{ loop.index0 * (cell + gap) + 1 }}" y="1" width="{{ cell - 2 }}" height="38" rx="6" fill="#257de0"/>
+<text x="{{ loop.index0 * (cell + gap) + cell / 2 }}" y="26.5" text-anchor="middle" font-weight="700" fill="#08080c">{{ button }}</text>
+{% endfor %}
+{% for bank in rrmods.effects|batch(4, preserve_keys = true) %}
+{% set y = 64 + loop.index0 * 152 %}
+<text y="{{ y + 14 }}" fill="{{ mode.muted }}">Bank {{ loop.index + 1 }}: hold {{ buttons[loop.index] }} for 1 s</text>
+{% for name, sides in bank %}
+{% set x = loop.index0 * (cell + gap) %}
+<text x="{{ x }}" y="{{ y + 41 }}" font-size="20" font-weight="700" fill="{{ mode.ink }}">{{ name }}</text>
+{% for paths in sides %}
+{% set left = x + loop.index0 * (cell / 2 + 1) %}
+<rect x="{{ left }}" y="{{ y + 50 }}" width="{{ cell / 2 - 1 }}" height="74" rx="4" fill="#000" stroke="#2c2c37"/>
+{{ shapes.wave(paths, left + 2, y + 52, cell / 2 - 5, 70, 72) }}
+{% endfor %}
+{% endfor %}
+{% endfor %}
+<path d="M0 517h640" stroke="{{ mode.line }}" stroke-width="1.5"/>
+<g fill="{{ mode.ink }}">
+<rect x=".5" y="529.5" width="76" height="74" rx="4" fill="#000" stroke="#2c2c37"/>
+{{ shapes.wave(rrmods.beat, 2, 532, 72, 70, 72) }}
+<text x="88" y="562">Without</text>
+<text x="88" y="584">effect</text>
+{{ chart.knob(198, 567, -108, mode) }}
+<text x="224" y="562">Left half:</text>
+<text x="224" y="584">COLOR turned left</text>
+{{ chart.knob(430, 567, 108, mode) }}
+<text x="456" y="562">Right half:</text>
+<text x="456" y="584">COLOR turned right</text>
+</g>
+</svg>
