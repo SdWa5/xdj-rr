@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- TODO: pictures of the screen for the page on modding (proposal).
+
+### Changed
+
+- `docs/mods.md` starts with what RRMODS adds and how to load it, and links the update guide of AlphaTheta.
+
 ## [0.2.0] - 2026-12-22
 
 ### Added

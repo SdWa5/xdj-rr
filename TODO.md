@@ -24,3 +24,6 @@
 - **Update the pinned GitHub Actions (proposal).** The first CI run on 2026-12-22 passed with the warning that GitHub has
   deprecated Node 20. `actions/checkout` v4, `actions/setup-node` v4 and the `actions/cache` inside
   `ramsey/composer-install` v3 still target it. The newest releases, v7.0.1, v7.2.0 and 4.0.0, run on Node 24.
+- **Pictures for the page on modding (proposal).** [docs/mods.md](docs/mods.md) has none. RRMODS saves the screen with
+  SHIFT + TAG LIST, so the MODS menu and the waveforms in 3 bands can come from the unit itself. The first picture of the
+  page also stands on its card at sdwa5.org/docs/.
