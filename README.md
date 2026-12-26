@@ -86,6 +86,24 @@ Copy [`devices/xdj-rr.yaml`](devices/xdj-rr.yaml) to `devices/<slug>.yaml` and d
 the shape types of the map and the checks a file has to pass are in [docs/devices.md](docs/devices.md).
 `ddev composer lint` checks the YAML syntax, and `ddev composer test` loads every shipped device file.
 
+### Pictures of the docs
+
+The pictures of [docs/mods.md](docs/mods.md) are drawings. This command turns every template in `templates/docs/` into
+one SVG for dark and one for light pages in `docs/pictures/`.
+
+```sh
+ddev exec bin/console app:docs:pictures
+```
+
+What RRMODS shows and does itself is in `tools/rrmods/drawn.json`. It comes from the code of RRMODS 1.1.0, commit
+`88678d5`, which [`tools/rrmods/draw.sh`](tools/rrmods/draw.sh) compiles with gcc and runs in a container. After a new
+release, run it on the host and draw the pictures again. The sources are on `main`, the tag has only the zip files.
+
+```sh
+git clone https://github.com/DJJohanLi/RRMODS.git /tmp/rrmods
+tools/rrmods/draw.sh /tmp/rrmods > tools/rrmods/drawn.json
+```
+
 ## Development
 
 | Command | Checks |
@@ -107,7 +125,8 @@ Musikverein Schmeiß die Wand an 5 (SdWa5). Org-level documentation lives in the
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE), except [`tools/rrmods/draw.c`](tools/rrmods/draw.c), which is built with code of RRMODS and stands
+under its licence, the [GPL-3.0 or later](tools/rrmods/LICENSE).
 
 sdwa5-xdj-rr is not affiliated with or endorsed by AlphaTheta or Pioneer DJ. The product names only say which device it
 works with.

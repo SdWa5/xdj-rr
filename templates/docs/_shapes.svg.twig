@@ -1,0 +1,25 @@
+{# What the pictures of the documentation share. A kind is what a new function belongs to, and it has one colour. #}
+
+{% macro color(kind) %}
+    {%- set colors = {effects: '#257de0', decks: '#f47230', screen: '#00b894'} -%}
+    {{- colors[kind] -}}
+{% endmacro %}
+
+{# The columns from .. from + columns of a waveform, in the 3 bands and the colours of RRMODS #}
+{% macro wave(paths, x, y, width, height, columns, from = 0) %}
+<svg x="{{ x }}" y="{{ y }}" width="{{ width }}" height="{{ height }}" viewBox="{{ from }} 0 {{ columns }} 105" preserveAspectRatio="none">
+{% for path in paths %}
+<path fill="{{ ['#2053d9', '#f2aa3c', '#fff'][loop.index0] }}" d="{{ path }}"/>
+{% endfor %}
+</svg>
+{% endmacro %}
+
+{# A picture that RRMODS drew, pixel by pixel #}
+{% macro pixels(picture, width, height) %}
+<svg xmlns="http://www.w3.org/2000/svg" width="{{ width }}" height="{{ height }}" viewBox="0 0 {{ picture.width }} {{ picture.height }}">
+<rect width="100%" height="100%" fill="{{ picture.ground }}"/>
+{% for color, path in picture.paths %}
+<path fill="{{ color }}" d="{{ path }}"/>
+{% endfor %}
+</svg>
+{% endmacro %}

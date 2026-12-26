@@ -7,13 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-26
+
 ### Added
 
-- TODO: pictures of the screen for the page on modding (proposal).
+- `docs/mods.md` shows where RRMODS adds functions on the unit, its waveforms, the 12 Color FX, slip reverse, the brake
+  times, the MODS menu and the start screen.
+- `app:docs:pictures` draws these pictures from `templates/docs/`, one for dark and one for light pages.
+- `tools/rrmods/` lets the code of RRMODS draw its menu, start screen, waveforms and effects. `draw.c` is under
+  GPL-3.0-or-later.
+- TODO: a picture of the unit's own screen (proposal).
 
 ### Changed
 
-- `docs/mods.md` starts with what RRMODS adds and how to load it, and links the update guide of AlphaTheta.
+- `docs/mods.md` starts with what RRMODS adds and how to load it, and links the update guide of AlphaTheta. Its table
+  numbers the functions as the picture does.
 
 ## [0.2.0] - 2026-12-22
 
